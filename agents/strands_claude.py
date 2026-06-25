@@ -7,7 +7,7 @@ from strands import Agent, tool
 from strands.models import BedrockModel
 from strands.telemetry import StrandsTelemetry
 
-from mcp.client.streamable_http import streamablehttp_client
+from mcp.client.streamable_http import streamable_http_client
 from strands.tools.mcp.mcp_client import MCPClient
 from langfuse import get_client
 
@@ -53,7 +53,7 @@ def strands_agent_bedrock(payload):
     strands_telemetry.setup_otlp_exporter()
 
     # Create a new MCP client per invocation to avoid concurrency issues
-    mcp_client = MCPClient(lambda: streamablehttp_client(LANGFUSE_MCP_URL))
+    mcp_client = MCPClient(lambda: streamable_http_client(LANGFUSE_MCP_URL))
 
     with mcp_client:
 
